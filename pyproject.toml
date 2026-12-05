@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wallet-consolidator"
+version = "0.2.0"
+description = "Find and sweep funds from many self-custodied wallets into one wallet per chain"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["wallet_consolidator*"]
+
+[project.scripts]
+consolidate = "wallet_consolidator.cli:main"
+meggo = "wallet_consolidator.web:main"
+
+[tool.setuptools.package-data]
+wallet_consolidator = ["webui/*"]

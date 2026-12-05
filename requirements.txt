@@ -1,0 +1,14 @@
+# pinned versions that were tested together (Python 3.11-3.13, Debian 12/13)
+bip_utils==2.14.1
+coincurve==21.0.0
+embit==0.8.0
+eth-account==0.14.0
+eth_abi==6.0.0
+eth-utils==6.0.0
+solders==0.29.0
+xrpl-py==5.2.1
+mnemonic==0.21
+base58==2.1.1
+requests==2.34.2
+rich==15.0.0
+PyYAML==6.0.4
