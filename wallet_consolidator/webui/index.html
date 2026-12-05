@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>megGO</title>
+<style>
+:root{--bg:#0b0e14;--panel:#131824;--panel2:#181f2e;--line:#232c3f;--text:#e6ebf5;--mute:#8c97ad;--acc:#4ade80;--acc2:#22d3ee;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+body{background:radial-gradient(1200px 500px at 70% -10%,#12324a55,transparent),var(--bg);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:28px 22px 80px}
+header{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.logo{font-size:34px;font-weight:800;letter-spacing:-1px}.logo b{color:var(--acc)}
+.tag{color:var(--mute)}.badge{margin-left:auto;font-size:12px;padding:3px 10px;border-radius:99px;background:#fbbf2422;color:var(--warn);border:1px solid #fbbf2455;display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:18px}
+h2{margin:0 0 4px;font-size:16px}.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+label{display:block;font-size:12px;color:var(--mute);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.06em}
+input[type=text]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:11px 13px;border-radius:10px;font:14px ui-monospace,SFMono-Regular,Menlo,monospace;outline:none}
+input[type=text]:focus{border-color:var(--acc2);box-shadow:0 0 0 3px #22d3ee22}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.row{display:flex;gap:10px}.row>*:first-child{flex:1}.tagbox{width:130px!important;flex:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:18px;font-size:19px;font-weight:700;cursor:pointer;color:#06210f;background:linear-gradient(135deg,var(--acc),#a3e635);transition:.15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:default;transform:none;filter:none}
+.btn.cyan{background:linear-gradient(135deg,var(--acc2),#60a5fa);color:#031a24}.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-size:15px;padding:12px}
+.err{background:#f8717118;border:1px solid #f8717166;color:#fecaca;padding:12px 14px;border-radius:12px;margin-bottom:18px;display:none}
+.chains{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:6px 0 16px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.chip .n{color:var(--mute);font-size:12px}.chip .v{font-size:22px;font-weight:700}.chip .s{color:var(--mute);font-size:12px}
+.total{font-size:30px;font-weight:800}.total small{font-size:14px;color:var(--mute);font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mute);font-weight:500;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #1b2334}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.mono{font-family:ui-monospace,Menlo,monospace}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;background:#22d3ee1f;color:var(--acc2);border:1px solid #22d3ee44}
+.note{color:var(--mute);font-size:13px;margin-top:10px}.note b{color:var(--text)}
+.prog{display:grid;grid-template-columns:130px 1fr 130px;gap:12px;align-items:center;margin:10px 0}
+.bar{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .4s}
+.bar.bad i{background:var(--bad)}.st{font-size:13px;color:var(--mute);text-align:right}.ok{color:var(--acc)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.log{background:#0a0d13;border:1px solid var(--line);border-radius:12px;padding:10px 12px;height:150px;overflow:auto;font:12px/1.5 ui-monospace,Menlo,monospace;color:#9fb0c9;margin-top:14px;white-space:pre-wrap}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:26px;max-width:640px;width:92%}dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
+.dl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;margin:14px 0;font-size:14px;align-items:baseline}.dl .a{color:var(--mute);font-size:12px;word-break:break-all}
+.btns{display:flex;gap:12px;margin-top:20px}.btns .btn{font-size:16px;padding:14px}.hide{display:none!important}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #fff5;border-top-color:#06210f;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:8px}@keyframes s{to{transform:rotate(360deg)}}
+</style></head><body><div class="wrap">
+<header><div class="logo">meg<b>GO</b></div><div class="tag">Gather all your crypto into one wallet per chain</div><div class="badge" id="net">TEST NETWORK</div></header>
+<div class="err" id="err"></div>
+
+<section class="card" id="setup">
+  <h2>1 &nbsp;Your secrets file</h2>
+  <p class="sub">Where the file is on this computer. It is read here, and its contents are never shown or sent anywhere.</p>
+  <input type="text" id="path" placeholder="/home/you/secrets.txt" spellcheck="false" autocomplete="off">
+  <h2 style="margin-top:22px">2 &nbsp;Where should everything go?</h2>
+  <p class="sub">One address per chain. Saved on this computer for next time. Leave a chain empty to leave its funds alone.</p>
+  <div class="grid">
+    <div><label>BNB Chain &amp; other EVM chains (0x…)</label><input type="text" id="evm" spellcheck="false" autocomplete="off"></div>
+    <div><label>Solana</label><input type="text" id="sol" spellcheck="false" autocomplete="off"></div>
+    <div><label>XRP &nbsp;(+ optional tag)</label><div class="row"><input type="text" id="xrp" spellcheck="false" autocomplete="off"><input type="text" id="xrptag" class="tagbox" placeholder="tag" spellcheck="false" autocomplete="off"></div></div>
+    <div><label>Bitcoin</label><input type="text" id="btc" spellcheck="false" autocomplete="off"></div>
+  </div>
+  <div style="height:20px"></div>
+  <button class="btn" id="scanBtn">Scan my wallets</button>
+</section>
+
+<section class="card hide" id="scanning"><h2><span class="spin" style="border-color:#4ade8055;border-top-color:var(--acc)"></span>Scanning…</h2><p class="sub">Checking every address across all chains. This can take a minute or two.</p><div class="log" id="slog"></div></section>
+
+<section class="card hide" id="results">
+  <div class="total" id="total"></div><p class="sub" id="totalsub"></p>
+  <div class="chains" id="chains"></div>
+  <table id="tbl"><thead><tr><th>Chain</th><th>Wallet</th><th>Asset</th><th class="num">Amount</th><th class="num">USD</th></tr></thead><tbody></tbody></table>
+  <p class="note" id="skipnote"></p><p class="note" id="notes"></p>
+  <div style="height:18px"></div>
+  <button class="btn cyan" id="sweepBtn">Sweep everything</button>
+</section>
+
+<section class="card hide" id="running">
+  <h2><span class="spin" style="border-color:#22d3ee55;border-top-color:var(--acc2)"></span>Sweeping…</h2>
+  <p class="sub">A small test send goes first on each chain, then the full sweep. Keep this page and the terminal open.</p>
+  <div id="prog"></div><table id="txtbl"><tbody></tbody></table><div class="log" id="rlog"></div>
+</section>
+
+<section class="card hide" id="summary">
+  <div class="total" id="sumTotal"></div><p class="sub" id="sumSub"></p>
+  <div class="chains" id="sumChains"></div>
+  <table id="sumtx"><thead><tr><th>Chain</th><th>What</th><th class="num">Amount</th><th>Status</th><th>Transaction</th></tr></thead><tbody></tbody></table>
+  <p class="note" id="sumNotes"></p>
+  <div class="btns"><a class="btn" id="dlBtn" style="text-align:center;text-decoration:none">Download report</a><button class="btn ghost" id="againBtn" style="max-width:220px">Scan again</button></div>
+</section>
+<p class="note" style="text-align:center">megGO __VERSION__ · runs only on this computer</p>
+
+<dialog id="dlg"><h2 style="font-size:21px">Send everything?</h2>
+  <p class="sub">This moves real funds and can't be undone. Check each destination carefully.</p><div class="dl" id="dlg-list"></div>
+  <p class="note">A small test send goes first on every chain. If a test fails, that chain is stopped.</p>
+  <div class="btns"><button class="btn ghost" id="noBtn">Cancel</button><button class="btn" id="yesBtn">Yes, sweep it</button></div></dialog>
+</div>
+<script>
+const TOKEN=new URLSearchParams(location.search).get('t')||'';
+const $=id=>document.getElementById(id);
+const H={'X-Meggo-Token':TOKEN};
+const api=(p,b)=>fetch(p,b?{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(b)}:{headers:H}).then(r=>r.json());
+const usd=v=>v==null?'?':'$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const short=a=>a.length>16?a.slice(0,6)+'…'+a.slice(-5):a;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const show=(...ids)=>['setup','scanning','results','running','summary'].forEach(i=>$(i).classList.toggle('hide',!ids.includes(i)));
+function err(m){const e=$('err');e.textContent=m||'';e.style.display=m?'block':'none'}
+let since=0,timer=null,lastPhase='';
+async function init(){
+  const s=await api('/api/state');const v=s.saved||{},d=v.destinations||{};
+  $('path').value=v.secrets_path||'';['evm','sol','xrp','btc'].forEach(k=>$(k).value=d[k]||'');$('xrptag').value=d.xrp_tag||'';
+  $('dlBtn').href='/api/report?t='+encodeURIComponent(TOKEN);poll();
+}
+$('scanBtn').onclick=async()=>{
+  err('');const r=await api('/api/scan',{secrets_path:$('path').value,destinations:{evm:$('evm').value,sol:$('sol').value,xrp:$('xrp').value,xrp_tag:$('xrptag').value,btc:$('btc').value}});
+  if(r.error){err(r.error);return}since=0;$('slog').textContent='';$('rlog').textContent='';poll();
+};
+$('sweepBtn').onclick=()=>{
+  const c=SCAN.chains,l=$('dlg-list');l.innerHTML='';
+  Object.values(c).filter(x=>x.actions&&x.destination).forEach(x=>{
+    l.insertAdjacentHTML('beforeend',`<div><b>${esc(x.name)}</b></div><div class="a mono">→ ${esc(x.destination)}</div><div><b>≈ ${usd(x.move_usd)}</b></div>`)});
+  l.insertAdjacentHTML('beforeend',`<div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px"><b>Total ≈ ${usd(SCAN.move_usd)}</b></div>`);
+  $('dlg').showModal();
+};
+$('noBtn').onclick=()=>$('dlg').close();
+$('yesBtn').onclick=async()=>{$('dlg').close();const r=await api('/api/sweep',{confirm:true});if(r.error){err(r.error);return}poll()};
+$('againBtn').onclick=()=>{err('');show('setup');fetch('/api/job',{headers:H}).then(()=>{});$('scanBtn').disabled=false;PH='idle'};
+let SCAN=null,PH='idle';
+function poll(){clearTimeout(timer);tick()}
+async function tick(){
+  let j;try{j=await api('/api/job?since='+since)}catch(e){err('Lost contact with megGO. Is the terminal still running it?');timer=setTimeout(tick,2500);return}
+  since=j.next;if(j.network!=='mainnet'){$('net').style.display='block'}
+  const lines=j.events.map(e=>e.t+'  '+e.msg).join('\n');
+  if(lines){for(const id of ['slog','rlog']){const L=$(id);L.textContent+=lines+'\n';L.scrollTop=1e9}}
+  if(j.scan)SCAN=j.scan;
+  if(j.phase==='scanning'){show('scanning')}
+  else if(j.phase==='scanned'){if(PH!=='scanned')renderScan(j.scan);show('results')}
+  else if(j.phase==='sweeping'){renderRun(j);show('running')}
+  else if(j.phase==='done'){renderRun(j);renderSummary(j.summary,j.txs);show('summary')}
+  else if(j.phase==='error'){err(j.error);if(PH!=='scanned'&&!j.scan)show('setup');else if(j.scan)show('results')}
+  else if(PH!=='idle'){show('setup')}
+  PH=j.phase;
+  if(['scanning','sweeping'].includes(j.phase))timer=setTimeout(tick,1000);
+}
+function renderScan(s){
+  $('total').innerHTML=usd(s.total_usd)+' <small>found'+(s.priced?'':' (prices unavailable)')+'</small>';
+  $('totalsub').textContent='Ready to move ≈ '+usd(s.move_usd)+' after fees.';
+  $('chains').innerHTML=Object.values(s.chains).map(c=>`<div class="chip"><div class="n">${esc(c.name)}</div><div class="v">${usd(c.usd)}</div><div class="s">${c.wallets} wallet${c.wallets==1?'':'s'} with funds${c.destination?'':' · no destination set'}</div></div>`).join('');
+  const tb=$('tbl').querySelector('tbody');
+  tb.innerHTML=s.rows.length?s.rows.map(r=>`<tr><td><span class="pill">${esc(s.chains[r.chain].name)}</span></td><td class="mono">${esc(short(r.address))}</td><td>${esc(r.asset)}</td><td class="num mono">${esc(r.amount)}</td><td class="num">${usd(r.usd)}</td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--mute);padding:20px">No funded wallets found worth $1 or more.</td></tr>';
+  let sk=`Skipped: <b>${s.skipped_empty}</b> empty/unused addresses and <b>${s.skipped_small}</b> items worth under $1 or without a price.`;
+  if(s.unreadable_lines)sk+=` ${s.unreadable_lines} line${s.unreadable_lines==1?'':'s'} in the file couldn't be read.`;
+  $('skipnote').innerHTML=sk;
+  const notes=[];if(s.no_destination.length)notes.push('No destination set for: '+s.no_destination.join(', ')+' (left alone).');
+  Object.values(s.chains).forEach(c=>c.notes.filter(n=>!/gas funder|fee payer/.test(n)).forEach(n=>notes.push(c.name+': '+n)));
+  $('notes').innerHTML=notes.map(esc).join('<br>');
+  $('sweepBtn').disabled=!s.can_sweep;$('sweepBtn').textContent=s.can_sweep?'Sweep everything':'Nothing to sweep';
+}
+function txRow(t,cols){const link=t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.txid.slice(0,10))}…↗</a>`:'';
+  const st={confirmed:'<span class="ok">confirmed</span>',sent:'<span class="warn">sent, waiting</span>',failed:'<span class="bad">failed</span>'}[t.status]||esc(t.status);
+  return cols===5?`<tr><td>${esc(t.chain_name)}</td><td>${esc(t.what)}</td><td class="num mono">${esc(t.amount)} ${esc(t.symbol)}</td><td>${st}${t.error?' · '+esc(t.error):''}</td><td>${link}</td></tr>`:
+   `<tr><td>${esc(t.chain_name)}</td><td>${esc(t.what)} ${esc(t.amount)} ${esc(t.symbol)}</td><td>${st}</td><td>${link}</td></tr>`}
+function renderRun(j){
+  $('prog').innerHTML=Object.entries(j.progress||{}).map(([c,p])=>{const pct=Math.min(100,Math.round(100*p.done/p.planned));
+    const s=p.finished?(p.failed&&p.done<p.planned-1?'<span class="bad">needs attention</span>':'<span class="ok">done</span>'):(p.done?'sweeping…':'test send…');
+    return `<div class="prog"><div>${esc(p.name)}</div><div class="bar ${p.failed?'bad':''}"><i style="width:${p.finished&&!p.failed?100:pct}%"></i></div><div class="st">${s}</div></div>`}).join('');
+  $('txtbl').querySelector('tbody').innerHTML=(j.txs||[]).map(t=>txRow(t,4)).join('');
+}
+function renderSummary(s,txs){
+  const probs=Object.values(s.chains).reduce((a,c)=>a+c.problems.length,0);
+  $('sumTotal').innerHTML=usd(s.moved_usd)+' <small>moved</small>';
+  $('sumSub').innerHTML=probs?`<span class="warn">${probs} step${probs==1?'':'s'} didn't go through. Run the sweep again to retry; nothing is double-sent.</span>`:'<span class="ok">All done. Everything confirmed.</span>';
+  $('sumChains').innerHTML=Object.values(s.chains).map(c=>`<div class="chip"><div class="n">${esc(c.name)}</div><div class="v">${usd(c.moved_usd)}</div><div class="s">${c.confirmed} confirmed${c.pending?` · ${c.pending} waiting`:''}${c.problems.length?` · <span class="bad">${c.problems.length} failed</span>`:''}</div></div>`).join('');
+  $('sumtx').querySelector('tbody').innerHTML=txs.map(t=>txRow(t,5)).join('');
+  const n=[];Object.values(s.chains).forEach(c=>c.notes.forEach(x=>n.push(c.name+': '+x)));$('sumNotes').innerHTML=n.map(esc).join('<br>');
+}
+init();
+</script></body></html>
