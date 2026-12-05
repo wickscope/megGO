@@ -1,0 +1,38 @@
+# wallet-consolidator config. Only the destination addresses are required.
+# Everything else has working defaults; uncomment to override.
+network: mainnet            # mainnet | testnet
+
+destinations:               # ONE wallet per chain where everything ends up
+  bsc: ""                   # 0x... (BNB Chain)
+  eth: ""                   # 0x... (Ethereum)  - same 0x address works on all EVM chains
+  base: ""
+  arbitrum: ""
+  polygon: ""
+  optimism: ""
+  sol: ""                   # Solana address
+  xrp: ""                   # r... address   (exchange deposit? also set xrp_destination_tag)
+  btc: ""                   # bc1... recommended
+# xrp_destination_tag: 12345
+
+# Gas funder: wallet that pays gas for token-only wallets.
+#   auto        = the wallet with the most native coin (by USD) on that chain (default)
+#   line:N      = the key on line N of your secrets file
+#   file:/path  = a separate file holding one private key
+gas_funder:
+  default: auto
+  # bsc: line:12
+
+# min_usd: 1.0
+# include_unpriced: false
+# gap_limit: 5
+# max_index: 50
+# btc_fee: halfHourFee
+# xrp_account_delete: false
+# evm_etherscan_api_key: ""
+
+# chains:
+#   bsc:
+#     enabled: true
+#     rpc: ["https://bsc-rpc.publicnode.com"]
+#     tokens: {MYTOKEN: "0x..."}
+#   eth: {enabled: false}

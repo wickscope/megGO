@@ -1,0 +1,40 @@
+# Python / environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets, keys and wallet material - never commit
+secrets*.txt
+*secret*
+*.key
+*.pem
+*.wif
+*.seed
+*.mnemonic
+*.gpg
+*.age
+keys/
+keypair*.json
+*.keypair.json
+id.json
+wallet*.json
+
+# Local config (holds destination addresses)
+config.yaml
+config.local.yaml
+.env
+.env.*
+
+# Runtime state, journals and reports
+state/
+uistate/
+reports/
+*.sqlite
+*.sqlite3
+*.log
+
+# Test harness with throwaway keys and test addresses
+testing/
